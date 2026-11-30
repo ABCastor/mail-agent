@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+build/
+dist/
+*.sqlite*
+secrets/
+.env
+.env.*
+*.key

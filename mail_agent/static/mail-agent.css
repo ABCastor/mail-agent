@@ -1,0 +1,440 @@
+/* Typography for the settings and approvals pages. */
+@font-face{font-family:Read;font-weight:200 900;src:url(/static/fonts/sourceserif4.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Read;font-style:italic;font-weight:200 900;src:url(/static/fonts/sourceserif4-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Hand;font-weight:500;src:url(/static/fonts/randosans-500-sharpie.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Word;font-weight:200 900;src:url(/static/fonts/literata.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Machine;font-weight:100 800;src:url(/static/fonts/martianmono.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;
+  --paper:light-dark(#FAF9F4,#141311);--ink:light-dark(#14130F,#E9E6DF);--quiet:light-dark(#5A554C,#A6A199);
+  --plane-tint:light-dark(#F1DFD4,#301E15);--machine-text:light-dark(#006770,#36A5AE);--human:#C4552A;--machine:light-dark(#006770,#00858F);--between:#667D2F;
+  /* terracotta that carries WORDS: the settled value is 4.26:1 on paper, under the 4.5 small text needs, so words take a
+     mix of it with ink (with the dark ground's light ink on dark), the same move the website makes for teal text with --machine-text */
+  --human-text:light-dark(color-mix(in srgb,#C4552A 78%,#14130F),color-mix(in srgb,#C4552A 72%,#E9E6DF));
+  --rule:light-dark(#DDD8CC,#37342E);--surface:light-dark(#F3F1E9,#1F1E1A);
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;
+  --read:Read,Georgia,"Times New Roman",serif;--hand:Hand,"Bradley Hand",cursive;--word:Word,Georgia,"Times New Roman",serif;--mono:Machine,ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.45,0,.55,1)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:13.5px/1.45 var(--ui);-webkit-font-smoothing:antialiased;caret-color:var(--human)}
+::selection{background:color-mix(in srgb,var(--machine) 22%,transparent)}
+:focus-visible{outline:2px solid var(--between);outline-offset:2px;border-radius:3px}
+a{color:var(--machine-text);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.15em}
+code{font-family:var(--mono);font-size:13px;letter-spacing:0}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:22px;line-height:1.2;font-weight:600;margin:1rem 0 .6rem;letter-spacing:-.01em}  /* Title spacing. */
+h2{font-size:13.5px;font-weight:600;margin:0}
+.lede{color:var(--quiet);margin:0 0 1rem;max-width:60ch}
+.sc{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);margin:1.4rem 0 .1rem;padding-top:.45rem;border-top:1px solid var(--rule)}
+
+/* Masthead. */
+:root{--name-size:30px}
+.mast{display:flex;align-items:flex-end;flex-wrap:wrap;row-gap:14px;margin:0}
+.mast a{text-decoration:none}
+.brand{order:1;margin-right:1.5rem;display:flex;align-items:flex-end;gap:.6em;font-size:var(--name-size)}
+.product-name{font-family:var(--word);font-weight:560;font-variation-settings:'opsz' 72;letter-spacing:-.055em;line-height:.88;text-box:trim-both cap alphabetic;color:var(--ink);white-space:nowrap}
+.product-name .star{display:inline-block;margin-left:.1em;line-height:.88;color:var(--human);letter-spacing:0}
+.product-mark{display:block;flex:none;min-height:44px;align-content:end}
+.product-drawing{display:block;width:auto;aspect-ratio:37.8/21.9;overflow:visible}
+.product-drawing .castor{overflow:visible}
+.ma-plane{transform-box:view-box;transform-origin:0 0}
+.hm-h{transform-box:view-box;transform-origin:12px 12px}
+@media (prefers-reduced-motion:no-preference){
+  .product-name .star,.hm-h{transition:transform .45s var(--ease)}
+  .product-name:focus-visible .star,.product-mark:focus-visible .hm-h{transform:rotate(90deg)}
+  .product-mark:focus-visible .ma-plane{animation:ma-lean .9s both}
+  @media (hover:hover){
+    .product-name:hover .star,.product-mark:hover .hm-h{transform:rotate(90deg)}
+    .product-mark:hover .ma-plane{animation:ma-lean .9s both}
+  }
+}
+@keyframes ma-lean{0%,100%{transform:none;animation-timing-function:var(--ease)}50%{transform:translateX(.825px) rotate(3deg);animation-timing-function:var(--ease)}}
+.nav{order:2;margin-left:auto;display:flex;align-items:flex-end;gap:1.1rem;font-size:13px;font-weight:500;letter-spacing:.02em}
+.nav a{position:relative;display:block;padding:14px 0 10px;margin:-14px 0 -10px;line-height:1;text-box:trim-both cap alphabetic;color:var(--quiet)}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+/* Website's sun / moon / system control; server-rendered to retain script-src 'none'. */
+html[data-theme-choice="light"]{color-scheme:light}
+html[data-theme-choice="dark"]{color-scheme:dark}
+.theme-form{display:flex}
+.theme-toggle{display:grid;place-items:center;border:0;padding:0;background:none;color:light-dark(var(--human),var(--machine));border-radius:2px;line-height:0}
+
+/* Toolbar icons. */
+.mast{anchor-name:--mast}
+.bar-tools{order:3;display:flex;align-items:center;flex:none;align-self:flex-end;anchor-name:--tools}
+.find{display:flex;position:relative;color:light-dark(var(--human),var(--machine))}
+.find > *{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.find svg{display:block;width:1.15rem;height:1.15rem}
+.bar-tools .find > *,.bar-tools .theme-toggle{position:relative;box-sizing:border-box;padding:0 3px;width:24.4px;min-width:24.4px;height:29.6px;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.bar-tools .find > ::after,.bar-tools .theme-toggle::after{content:"";position:absolute;top:calc(50% - 22px);width:44px;height:44px}
+.bar-tools .find > ::after{right:0}
+.bar-tools .theme-toggle::after{left:0}
+.find > .find-link{display:none}
+/* The lens says its shortcut on hover and focus; the open search box shows Cmd K at its right edge
+   (Ctrl K without a Command key). Both appear only once the script that makes the keys work runs. */
+.find-lens .tip{position:absolute;top:calc(100% + 13px);right:-3px;z-index:30;display:flex;align-items:center;gap:.5rem;padding:.32rem .55rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);font:500 13px/1.2 var(--ui);letter-spacing:0;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 10%,transparent);transition:opacity .12s ease-out,visibility 0s linear .12s}
+.find-lens .tip kbd,.kbd-hint{font:500 13px/1 var(--ui);color:var(--quiet);padding:.14rem .36rem;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;background:var(--surface)}
+@media (hover:hover){.find-lens:hover .tip{opacity:1;visibility:visible;transition-delay:.35s}}
+.find-lens:focus-visible .tip{opacity:1;visibility:visible;transition-delay:0s}
+:root:has(#find:popover-open) .find-lens .tip{display:none}
+.field{position:relative;flex:1;min-width:0;display:flex}
+.field input{padding-right:3.4rem}
+.kbd-hint{position:absolute;right:.5rem;top:50%;translate:0 -50%;pointer-events:none}
+.field:has(input:not(:placeholder-shown)) .kbd-hint{display:none}
+@media (hover:none){.kbd-hint{display:none}}  /* a touch screen has no keys to press */
+@supports not selector(:popover-open){.bar-tools .find > .find-lens,.find-panel{display:none}.find > .find-link{display:flex}}
+.find-panel{position:absolute;inset:auto;margin:0;right:max(1.25rem,calc((100vw - 52rem) / 2 + 1.25rem));width:min(25rem,calc(100vw - 2rem));max-height:calc(100dvh - 5rem);overflow:auto;padding:1rem;border:1px solid var(--rule);border-top:0;background:var(--paper);color:var(--ink)}
+@supports (anchor-name:--mast){.find-panel{right:anchor(--tools right)}}
+.search-form{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.search-form input{flex:1;min-width:0;width:100%;padding:.5rem;border:1px solid var(--rule);border-radius:2px;background:var(--paper);color:var(--ink);font:inherit}
+.search-form input::placeholder{color:var(--quiet)}
+.search-results{list-style:none;padding:0;margin:1rem 0}
+.search-results li + li{border-top:1px solid var(--rule)}
+.search-result{display:block;padding:.7rem 0;color:var(--ink);overflow-wrap:anywhere}
+.search-result:hover{background:var(--surface)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.account:target,.pend:target,.connect:target{outline:2px solid var(--between);outline-offset:4px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+/* With only two tabs, the full header fits down to 560px. Below that use
+   Logbook's bottom navigation, leaving the icon pair beside the name. */
+@media (max-width:560px){
+  .mast .brand{margin-right:0}
+  .mast .nav{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;justify-content:space-between;gap:0;padding:10px 1rem calc(10px + env(safe-area-inset-bottom))}
+  .mast .nav a{padding:4px 0 0;margin:0}
+  .bar-tools .theme-toggle::after{left:auto;right:-1rem}  /* the button now ends at the column's edge: its target takes the gutter, never past the window */
+  .find-panel{left:1rem;right:1rem;width:auto}
+  @supports (anchor-name:--mast){.find-panel{right:1rem}}
+  body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+}
+
+/* buttons: the human's actions are terracotta; nothing else is */
+button{font:inherit;cursor:pointer}
+.btn{display:inline-block;border:1px solid var(--human);color:var(--human-text);background:transparent;border-radius:999px;padding:.34rem .85rem;font-weight:600;font-size:13px;line-height:1.2;transition:background .18s ease-out,color .18s ease-out}
+.btn:hover{background:color-mix(in srgb,var(--human) 14%,var(--paper))}
+.btn.fill{background:color-mix(in srgb,#C4552A 78%,#14130F);border-color:transparent;color:#FAF9F4}.btn.fill:hover{background:color-mix(in srgb,#C4552A 66%,#14130F)}
+.btn.ink{border-color:var(--ink);color:var(--ink)}.btn.ink:hover{background:var(--ink);color:var(--paper)}
+.quiet{border:0;background:none;padding:.1rem 0;color:var(--quiet);font-size:13px}
+.quiet:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.15em}
+form{display:inline;margin:0}
+
+/* accounts */
+.legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.1rem;color:var(--quiet);font-size:13px;margin:0 0 .9rem}
+.legend .k{display:inline-flex;align-items:center;color:var(--ink);font-weight:600}
+.legend-note{flex:1 1 100%;color:var(--quiet);max-width:72ch}
+.k{display:inline-block;padding:.05rem .5rem;border-radius:999px;color:var(--ink);font-weight:600;font-size:13px;margin-right:.3rem;vertical-align:.05em}
+.k.allow{background:color-mix(in srgb,var(--machine) 16%,var(--paper))}.k.allow .ic{color:var(--machine)}
+.k.ask{background:color-mix(in srgb,var(--human) 16%,var(--paper))}.k.ask .ic{color:var(--human)}
+.k.deny{background:color-mix(in srgb,var(--ink) 12%,var(--paper))}.k.deny .ic{color:var(--ink)}
+.account{margin:1.6rem 0 0;padding-top:.7rem;border-top:1px solid var(--ink)}
+.account>header{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.addr{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0;overflow-wrap:anywhere}
+/* Mailbox label. */
+.addr .label{margin-left:.5rem;font-family:var(--ui);font-size:13px;font-weight:400;color:var(--quiet)}
+.acts{margin-left:auto;display:flex;gap:1rem;align-items:baseline}
+/* Revoke at Google is permanent: the summary opens a panel that says so, and only its button acts */
+.confirm{position:relative;margin:0}
+.confirm>summary{font-weight:400;color:var(--human-text);padding:.1rem 0}
+details.confirm>summary::before,details.confirm[open]>summary::before{content:none}
+.confirm>summary:hover{text-decoration:underline;text-underline-offset:.15em}
+.confirm-body{position:absolute;right:0;top:calc(100% + .45rem);z-index:2;width:min(21rem,82vw);padding:.8rem .9rem;background:var(--paper);border:1px solid var(--human);border-radius:6px;font-size:13px;color:var(--ink)}
+.confirm-body p{margin:0 0 .6rem}
+.account.off .addr{color:var(--quiet);text-decoration:line-through;text-decoration-color:var(--human)}
+.note{color:var(--quiet);font-size:13px;margin:.4rem 0 0;max-width:60ch}
+.perm{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name ctl" "why ctl";column-gap:1.25rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--rule)}
+.perm:hover{background:var(--surface)}
+.perm:target,.perm.just-set{animation:settle 1.4s var(--ease) both}
+.perm:target .seg .on,.perm.just-set .seg .on{animation:pick .55s var(--ease) both}
+@keyframes settle{0%{background:color-mix(in srgb,var(--between) 16%,transparent);box-shadow:0 0 0 .6rem color-mix(in srgb,var(--between) 16%,transparent)}100%{background:transparent;box-shadow:none}}
+@keyframes pick{0%{transform:scale(.94);opacity:.55}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.perm:target,.perm:target .seg .on,.perm.just-set,.perm.just-set .seg .on{animation:none}}
+.group .perm:first-of-type{border-top:0}
+.name{grid-area:name;font-weight:600;align-self:end}
+.perm:not(:has(.why)) .name{grid-row:1/3;align-self:center}
+.why{grid-area:why;color:var(--quiet);font-size:13px;margin:.05rem 0 0;min-width:0;max-width:60ch;align-self:start}
+.seg{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));width:20.5rem;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg form{display:contents}
+.ic{vertical-align:-.12em;margin-right:.3rem}
+.k .ic{margin-right:.25rem}
+.seg button,.seg .on{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--quiet);padding:.3rem .5rem;font-size:13px;line-height:1.3;font-family:var(--ui);white-space:nowrap;cursor:pointer}
+.seg button:hover{background:var(--surface);color:var(--ink)}
+.seg .on{cursor:default}  /* the current state is a position, not a control */
+.seg button:focus-visible{outline-offset:-3px;border-radius:999px}  /* inside the pill, or overflow clips the ring */
+.seg i{font-style:normal}
+.seg .on{color:var(--ink);font-weight:600}
+.seg .on.allow{background:color-mix(in srgb,var(--machine) 16%,var(--paper))}.seg .on.allow .ic{color:var(--machine)}
+.seg .on.ask{background:color-mix(in srgb,var(--human) 16%,var(--paper))}.seg .on.ask .ic{color:var(--human)}
+.seg .on.deny{background:color-mix(in srgb,var(--ink) 12%,var(--paper))}.seg .on.deny .ic{color:var(--ink)}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr));width:13.7rem}
+/* The answer shows the moment it is clicked; the server's page then replaces it with the truth. */
+.seg .on.leaving{background:transparent;color:var(--quiet);font-weight:400}
+.seg .on.leaving .ic{color:inherit}
+.seg .arriving{color:var(--ink);font-weight:600}
+.seg .arriving[data-mode=allow]{background:color-mix(in srgb,var(--machine) 16%,var(--paper))}.seg .arriving[data-mode=allow] .ic{color:var(--machine)}
+.seg .arriving[data-mode=ask]{background:color-mix(in srgb,var(--human) 16%,var(--paper))}.seg .arriving[data-mode=ask] .ic{color:var(--human)}
+.seg .arriving[data-mode=deny]{background:color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.pend.deciding{opacity:.5;pointer-events:none;transition:opacity .15s ease-out}
+.toast{position:fixed;left:50%;bottom:1.25rem;translate:-50% 0;z-index:40;width:max-content;max-width:min(34rem,calc(100vw - 2rem));margin:0;padding:.6rem .9rem;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font-size:13px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 12%,transparent)}
+@media (max-width:560px){.toast{bottom:calc(64px + env(safe-area-inset-bottom))}}
+.ctl{grid-area:ctl;display:flex;align-items:center;gap:.5rem;justify-content:flex-end;justify-self:end}
+.account.every{border-top-width:2px}
+.account.every>header .addr{font-family:var(--ui);font-size:16px;font-weight:600}
+.floor{font-size:13px;color:var(--quiet);border:1px dashed var(--rule);border-radius:999px;padding:.24rem .7rem;white-space:nowrap}
+.empty{margin:1rem 0;color:var(--quiet);max-width:34rem}
+.connect{display:block;margin:1.4rem 0 0}
+
+/* approvals */
+.pend{margin:1.2rem 0 0;padding:.8rem 0 1rem;border-top:1px solid var(--ink)}
+.what{margin:0;font-size:13.5px}
+.does{margin:.15rem 0 0;color:var(--quiet);font-size:13px;max-width:60ch}.what b{font-weight:600}.what code{color:var(--quiet)}
+.who{margin:.2rem 0 0;font-family:var(--mono);font-size:13px;color:var(--ink)}
+.flag{color:var(--human-text);font-weight:600;font-size:13px;margin-left:.5rem}
+.subj{margin:.5rem 0 0;font-family:var(--read);font-size:15.5px;line-height:1.4}
+.exp{color:var(--quiet);font-size:13px;margin:.15rem 0 0;font-variant-numeric:tabular-nums}
+details{margin:.6rem 0 0}
+summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none;display:inline-block;font-size:13px;padding:.2rem 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";content:"+ " / "";color:var(--quiet)}
+details[open] summary::before{content:"\2212 ";content:"\2212 " / ""}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:.5rem 0 0;font-size:13px}
+.meta dt{color:var(--quiet)}.meta dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.perms>summary{font-size:13px;font-weight:600;color:var(--ink);margin:.9rem 0 0;padding:.35rem 0}
+.perms>summary::before{content:"+ ";content:"+ " / ""}
+.perms[open]>summary::before{content:"\2212 ";content:"\2212 " / ""}
+pre{font:14.5px/1.5 var(--read);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:.7rem .9rem;border-radius:4px;margin:0;max-height:24rem;overflow:auto}
+.decide{display:flex;gap:.6rem;margin-top:.8rem;align-items:center}
+.msg{margin:1rem 0;padding:.8rem 1rem;border-left:1px solid var(--human);color:var(--ink);max-width:60ch}
+@media (max-width:560px){:root{--name-size:24px}.wrap{padding:0 1rem 3.5rem}.nav{gap:.85rem;font-size:13px}.perm{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "why" "ctl";row-gap:.4rem;padding:.6rem 0}.perm:not(:has(.why)) .name{grid-row:auto}.ctl{justify-self:stretch;flex-wrap:wrap}.acts{margin-left:0}.seg,.seg.two{width:100%}.seg button,.seg .on{padding:.45rem .25rem}.ic{margin-right:.2rem}.decide{flex-wrap:wrap}.confirm[open]{flex-basis:100%}.confirm-body{position:static;width:auto;margin:.5rem 0 0}}
+@media (min-width:561px) and (max-width:640px){:root{--name-size:24px}}  /* between phone and desktop the name, tabs and tools would wrap to two rows */
+
+
+
+/* The footer drawing stands on the rule. */
+.sig{position:relative;display:flex;align-items:flex-end;margin:3rem 0 40px;padding:0 0 1px}
+.sig::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:2px;background:linear-gradient(90deg,var(--human) 0 61.803%,var(--machine) 61.803% 100%);pointer-events:none}
+.sig::before{content:"";position:absolute;z-index:1;left:calc(61.803% - 4px);bottom:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--between);box-shadow:0 0 0 2px var(--paper);pointer-events:none}
+.sig--plain::after{bottom:0;height:1px;background:var(--between)}
+.sig--plain::before{display:none}
+.water{position:relative;z-index:1;top:2.26px;display:block;flex:0 0 auto;width:44px;height:40.48px}
+.chip{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.c-tail{transform-box:view-box;transform-origin:37px 77px}
+.c-eye{transform-box:fill-box;transform-origin:50% 50%}
+.sig:hover .c-tail{animation:wag .9s var(--ease) .35s 2}
+.sig:hover .c-eye{animation:blink .5s var(--ease) .7s 1}
+@keyframes wag{0%,100%{transform:rotate(0)}30%{transform:rotate(18deg)}70%{transform:rotate(6deg)}}
+@keyframes blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
+.sig .words{display:flex;flex-direction:column;align-items:flex-start;margin-left:8px;padding-bottom:10px}
+.sig .qt,.sig .wordmark{display:block;line-height:1;text-box:trim-both cap alphabetic}
+.sig .quip{position:absolute;left:2px;top:calc(100% + 9.5px);display:flex;align-items:flex-start;font-family:var(--hand);font-weight:500;font-size:17px;color:var(--ink)}
+.sig .qt{position:relative}
+.sig .qt .ul{position:absolute;left:-1px;width:calc(100% + 2px);top:calc(100% + 4px);height:6px;color:var(--human);overflow:visible}
+.sig .by{display:flex;align-items:flex-end;gap:6px}
+.sig .lock{display:flex;align-items:baseline}
+.sig a.lock{color:inherit;text-decoration:none}
+.sig .wordmark{font-family:var(--word);font-weight:560;font-variation-settings:'opsz' 72;letter-spacing:-.055em;font-size:30px;color:var(--ink)}
+.sig .ast{display:block;flex:0 0 auto}
+.sig .quip .ast{width:8.89px;height:8.89px;margin:-1.2px 0 0 .5px}
+.sig .lock .ast{display:inline;font-family:var(--word);font-weight:560;font-variation-settings:'opsz' 72;font-size:30px;font-style:normal;line-height:1;color:var(--human);margin:0;text-box:trim-both cap alphabetic}
+.sig .ast svg{display:block;width:100%;height:100%}
+.sig .ast .star{fill:var(--human)}
+.sig .ast .key{fill:var(--paper);stroke:var(--paper)}
+@media (prefers-reduced-motion:reduce){.sig:hover .c-tail,.sig:hover .c-eye{animation:none}}
+
+.revert{border:1px solid var(--rule);background:transparent;color:var(--quiet);border-radius:999px;padding:.14rem .55rem;font:500 13px/1.3 var(--ui);cursor:pointer;white-space:nowrap}
+.revert:hover{border-color:var(--human);color:var(--human-text)}
+.perm .why b{color:var(--ink);font-weight:500}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Active grants. */
+.allowed{margin-top:2.2rem}
+.allowed .sc{margin-top:0}
+.grant{margin:.9rem 0 0;padding:.8rem 0 .1rem;border-top:1px solid var(--rule)}
+.grant .what .ic{color:var(--machine)}
+.said{margin:.3rem 0 0;color:var(--quiet);font-size:13px;max-width:60ch;overflow-wrap:anywhere}
+.said q{color:var(--ink)}
+.grant .decide{margin-top:.6rem}
+.grant:target{outline:2px solid var(--between);outline-offset:4px}
+.grant .left{white-space:nowrap}
+
+/* v2.8 header: fixed masthead and scroll geometry. */
+:root{--line-w:2px;--lc:calc(10px + var(--line-w) / 2);--logo:1.12;--t-move:450ms;
+  --cap:calc(var(--name-size) * .7);   /* the name's capitals: Literata at opsz 72, measured 21px at 30px */
+  --air:28px;--air-held:14px;--h0:1;--hE:0px;
+  --gut:max(1.25rem,calc((100% - 49.5rem) / 2));   /* the column's edge: .wrap is 52rem wide with 1.25rem sides */
+  --mast-h:calc(var(--air) + var(--hE) + var(--cap) + 10px);   /* the header's box: air, the capitals, 10px to the line */
+  --travel:calc(var(--air) - var(--air-held) + var(--hE));    /* the scroll over which it rides up, then holds */
+  --mast-stuck:calc(var(--air-held) + var(--cap) + 10px + var(--line-w))}   /* what stays on screen: 47px, 42.8px on a phone */
+@media (max-width:560px){:root{--gut:1rem}}
+
+/* The header, its paper and its line. The paper and the line are one layer, drawn behind the name and the tabs, so they
+   ride together: 2px, terracotta under the left half and teal under the right (castor-site .masthead__rule: the human
+   and the machine), the column's width. The name and the tabs stand with their baselines 10px over the line; the mark,
+   12% larger than the family's base, stands on the line's middle. The name is strong, what it is lighter and quieter:
+   the website's two-voice line. */
+.mast{position:relative;z-index:20;padding:28px 0 10px}
+.mast::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:calc(-1 * var(--line-w));background:linear-gradient(90deg,var(--human) 0 50%,var(--machine) 50%) 50% 100%/100% var(--line-w) no-repeat,var(--paper);pointer-events:none}
+.mast ~ main{padding-top:calc(var(--line-w) / 2)}   /* the page starts under the line's middle, as it always has */
+.product-mark{margin-bottom:calc(-1 * var(--lc))}
+.product-drawing{height:calc((10px + .73em) * 1.0842 * var(--logo))}
+.mast .bd{font-weight:400;color:var(--quiet)}
+/* The lens and the toggle stand on the name's baseline, as round letters do: each drawing's centre sits the toggle
+   disc's radius (6.15 of its 24 units) above it, inside the name's x-height. On a phone they stand beside the name. */
+.mast .bar-tools{margin:0 0 calc(1.15rem * 6.15 / 24 - 14.8px) 1.1rem}
+/* The search hangs from under the whole line, at its right end. */
+.find-panel{top:calc(var(--mast-h) + var(--line-w))}
+@supports (anchor-name:--mast){.find-panel{top:calc(anchor(--mast bottom) + var(--line-w))}}
+/* A phone's tab bar is topped by the same line, the column's width. */
+@media (max-width:560px){
+  .mast .bar-tools{margin-left:auto}
+  .mast .nav{background:linear-gradient(90deg,var(--human) 0 50%,var(--machine) 50%) 50% 0/calc(100% - 2rem) var(--line-w) no-repeat,var(--paper)}
+}
+
+/* How large Settings' name can start: the row's room over the name's width (the mark, its gap and "Casella Mail
+   Agent*", 8.2464 of its size, measured), capped at twice. The division is tan(atan2()) of registered lengths, as the
+   website's nameplate does it, because WebKit divides unregistered relative lengths wrongly. The room above grows by
+   the taller of the mark (the top of its Castor logo, 92.17% of the drawing) and the name's capitals over the line's
+   middle, times the same factor. */
+@property --hroom{syntax:'<length>';inherits:true;initial-value:0px}
+@property --hbw{syntax:'<length>';inherits:true;initial-value:1px}
+@supports (animation-timeline:scroll()){
+  :root:has(.mast.front){
+    --hroom:calc(min(100vw - 2.5rem,49.5rem) - 226px);   /* beside the tabs, the lens and the toggle (202px), 24px clear */
+    --hbw:calc((10px + .73 * var(--name-size)) * 1.8713 * var(--logo) + .6 * var(--name-size) + 8.2464 * var(--name-size));
+    --h0:min(2,max(1,tan(atan2(var(--hroom),var(--hbw)))));
+    --hE:calc(max((10px + .73 * var(--name-size)) * 1.0842 * var(--logo) * .9217,var(--cap) + var(--lc)) * (var(--h0) - 1))}
+  @media (max-width:560px){:root:has(.mast.front){--hroom:calc(100vw - 2rem - 61px)}}   /* the lens and the toggle (48.8px) beside it, 12px clear */
+  @media (prefers-reduced-motion:reduce){:root:has(.mast.front){--h0:1}}   /* no shrink to watch: the name at its size */
+
+  html{scroll-padding-top:calc(var(--mast-stuck) + 1rem)}   /* a jump to a row or a search result lands below the held header */
+  .mast{position:fixed;top:0;left:0;right:0;width:auto;height:var(--mast-h);box-sizing:border-box;margin:0;padding-left:var(--gut);padding-right:var(--gut);align-content:flex-end}   /* where a browser cannot trim the name to its capitals the row is taller than the box: it overflows upwards, never under the line */
+  .mast::after{background-size:calc(100% - 2 * var(--gut)) var(--line-w),auto}   /* the paper edge to edge, the line the column's width */
+  .mast ~ main{padding-top:calc(var(--mast-h) + var(--line-w) / 2)}   /* the page starts where the header's line is */
+  .find-panel{position:fixed}
+
+  /* At rest: Settings' name at its large size, standing on the line; beside it on a phone, the lens and the toggle on its
+     baseline. Everywhere else these are no change at all. */
+  .mast .brand{transform-origin:0 100%;translate:0 calc(var(--lc) * (1 - var(--h0)));scale:var(--h0)}
+  @media (max-width:560px){.mast .bar-tools{translate:0 calc(var(--lc) * (1 - var(--h0)))}}
+
+  /* The ride: one keyframe, one range, for every part. It is the page's own scroll, not a motion to spare anyone, so
+     it survives the reduced-motion rule above (only the large name goes, with --h0). */
+  .mast .brand,.mast .bar-tools,.mast::after,.find-panel{animation:mast-ride linear forwards;animation-timeline:scroll(root);animation-range:0 var(--travel)}
+  @media (min-width:561px){.mast .nav{animation:mast-ride linear forwards;animation-timeline:scroll(root);animation-range:0 var(--travel)}}
+  @media (prefers-reduced-motion:reduce){
+    .mast .brand,.mast .bar-tools,.mast::after,.find-panel{animation:mast-ride linear forwards!important;animation-timeline:scroll(root)!important;animation-range:0 var(--travel)!important}
+    @media (min-width:561px){.mast .nav{animation:mast-ride linear forwards!important;animation-timeline:scroll(root)!important;animation-range:0 var(--travel)!important}}
+  }
+}
+@keyframes mast-ride{to{translate:0 calc(-1 * var(--travel));scale:1}}
+
+/* Tab selection marker. */
+.nav a[aria-current]::after{content:"";position:absolute;left:calc(50% - 4px);width:8px;height:8px;bottom:calc(-1 * var(--line-w) / 2 - 4px);border-radius:50%;background:var(--between);box-shadow:0 0 0 2px var(--paper)}
+@media (max-width:560px){.nav a[aria-current]::after{top:calc(var(--line-w) / 2 - 4px);bottom:auto}}
+
+/* THE PERSON IS HERE: the line's terracotta runs from its left end to the knot, and the teal is what is left after it.
+   The line turns all teal where there are tabs and the person's part is drawn over it, pulled out to the knot by anchor
+   positioning (a browser without it keeps the line half and half). On a computer that is the header's line (.here,
+   pages.py); in a phone's tab bar it is the bar's own line (the nav's ::before), and the line at the top of a phone
+   stays half and half. Between pages it slides on the knot's own clock and easing (mast-here, below). */
+.nav a[aria-current]{anchor-name:--here}
+.mast .here{display:none}
+@media (min-width:561px){
+  .mast:has(> .here)::after{background-image:linear-gradient(var(--machine),var(--machine))}
+  .mast .here{display:block;position:absolute;top:100%;left:var(--line-x0,0px);right:50%;right:anchor(--here center,50%);height:var(--line-w);background:var(--human);pointer-events:none}
+}
+@media (max-width:560px){
+  .mast .nav{background-image:linear-gradient(var(--machine),var(--machine))}
+  .mast .nav::before{content:"";position:absolute;top:0;left:1rem;right:50%;right:anchor(--here center,50%);height:var(--line-w);background:var(--human);pointer-events:none}
+}
+@supports (animation-timeline:scroll()){
+  .mast{--line-x0:var(--gut)}   /* fixed, the header is the screen's width and its line the column's */
+  @media (min-width:561px){.mast .here{animation:mast-ride linear forwards;animation-timeline:scroll(root);animation-range:0 var(--travel)}}
+}
+
+/* Page transitions. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-old(root){display:none}
+  .mast::after{view-transition-name:mast}
+  .mast .brand{view-transition-name:mast-brand}
+  .mast .nav{view-transition-name:mast-nav}
+  .mast .bar-tools{view-transition-name:mast-tools}
+  .nav a[aria-current]::after{view-transition-name:mast-current}
+  main{view-transition-name:page}
+  ::view-transition-group(mast),::view-transition-group(mast-brand),::view-transition-group(mast-tools),::view-transition-group(mast-nav),
+  ::view-transition-group(mast-current){animation-duration:var(--t-move);animation-timing-function:var(--ease)}
+  ::view-transition-old(mast),::view-transition-new(mast){inset:auto 0 0;height:auto}
+  ::view-transition-group(page),::view-transition-new(page){animation:none;mix-blend-mode:normal}
+  ::view-transition-image-pair(page){isolation:auto}
+  ::view-transition-old(page){z-index:1;mix-blend-mode:normal;animation:vt-page-out 240ms cubic-bezier(.16,1,.3,1) both}  /* most of the old page gone in the first 60ms, so two pages never read at once */
+  /* Only the incoming marker moves. */
+  ::view-transition-image-pair(mast-current){animation:tab-stretch var(--t-move) linear both}
+  html.knot-arrives::view-transition-image-pair(mast-current){animation:none}
+  ::view-transition-old(mast-current),::view-transition-old(mast-here){animation:none;opacity:0}
+  ::view-transition-new(mast-current),::view-transition-new(mast-here){animation:none}
+  .mast .here{view-transition-name:mast-here}
+  @media (max-width:560px){.mast .nav::before{view-transition-name:mast-here}}
+  ::view-transition-group(mast-here){animation-duration:var(--t-move);animation-timing-function:var(--ease)}
+  ::view-transition-old(mast-here),::view-transition-new(mast-here),::view-transition-new(mast-current){height:100%}
+}
+@keyframes vt-page-out{to{opacity:0}}
+@keyframes tab-stretch{
+  0%{scale:1 1;animation-timing-function:cubic-bezier(.45,0,.6,1)}
+  48%{scale:4 .62;animation-timing-function:cubic-bezier(.3,0,.5,1)}
+  84%{scale:.82 1.16;animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  100%{scale:1 1}
+}
+
+/* v3.0 shell: tab labels reserve their bold width. */
+@property --tab{syntax:'<color>';inherits:true;initial-value:#3B3731}
+:root{--tab:light-dark(#3B3731,#C2BDB4)}
+.nav{font-weight:400}
+.nav a{color:var(--tab)}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav .tl{display:inline-flex;flex-direction:column;align-items:center}
+.nav .tl::after{content:attr(data-t) / "";height:0;overflow:hidden;visibility:hidden;font-weight:700;pointer-events:none}
+.nav a[aria-current] .tl{font-weight:700}
+@media (min-width:1101px){.mast .nav{font-size:14px;letter-spacing:.01em}}
+@media (max-width:560px){.mast .nav a{padding:14px 0 10px;margin:-10px 0 -10px}}
+/* Size the title to the space beside the tabs. */
+@supports (animation-timeline:scroll()){
+  :root:has(.mast.front){--hroom:calc(min(100vw - 2.5rem,49.5rem) - 232px)}
+  @media (min-width:1101px){:root:has(.mast.front){--hroom:calc(min(100vw - 2.5rem,49.5rem) - 240px)}}
+  @media (max-width:560px){:root:has(.mast.front){--hroom:calc(100vw - 2rem - 61px)}}
+}
+
+/* Toolbar icons. */
+.castor-toolbar,.bar-tools{
+  --tool-icon-color:light-dark(#C4552A,#00858F);
+  color:var(--tool-icon-color);
+}
+.castor-toolbar :is(.find-lens,.theme-toggle,.settings-toggle),
+.bar-tools :is(.find-lens,.theme-toggle,.settings-toggle){color:inherit}
+svg.castor-tool-icon,.castor-toolbar .castor-tool-icon,
+.bar-tools :is(.find-lens,.theme-toggle,.settings-toggle) svg{
+  display:block;
+  width:var(--tool-icon-size,17px);
+  height:var(--tool-icon-size,17px);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.castor-tool-icon :is(.t-asterisk,.t-half),
+.bar-tools .theme-toggle :is(.t-asterisk,.t-half){fill:currentColor;stroke:none}
+.theme-toggle :is(.t-sun,.t-moon,.t-system){display:none}
+html[data-theme-choice="light"] .theme-toggle .t-sun,
+html[data-theme-choice="dark"] .theme-toggle .t-moon,
+html[data-theme-choice="system"] .theme-toggle .t-system{display:block}
+
+.mast .bar-tools :is(.find,.theme-toggle){color:var(--tool-icon-color)}
+
+.maker-stamp{margin:.7rem 0 0;color:var(--ink-soft);font:500 max(12px,.68rem)/1.4 var(--meta,"Martian Mono",monospace);letter-spacing:.08em;text-transform:uppercase}
+.maker-stamp a{color:inherit;display:inline-flex;align-items:center;gap:.48em;max-width:100%;text-decoration:none;padding:.3rem 0;margin:-.3rem 0}
+.maker-stamp a:is(:hover,:focus-visible) span{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.maker-stamp a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.maker-stamp svg{flex:none;color:#2D90CF;width:1.72em;height:1.15em;overflow:visible}
