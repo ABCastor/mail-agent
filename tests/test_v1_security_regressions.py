@@ -434,6 +434,9 @@ async def test_hostile_reply_to_cannot_choose_reply_draft_recipient(tmp_path) ->
     )
     assert message["To"] == "safe-recipient@example.test"
     assert "attacker@evil.test" not in message["To"]
+    assert payload["message"]["threadId"] == "thread-1"
+    assert message["In-Reply-To"] == "<source@example.test>"
+    assert message["References"] == "<source@example.test>"
 
 
 @pytest.mark.anyio

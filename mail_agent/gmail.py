@@ -48,6 +48,9 @@ class DraftVersionMismatch(PermissionError):
 # run past 78 chars) is RFC 2047-encoded or re-folded, so replies either fail the
 # byte-stability check or carry In-Reply-To/References no client can thread on.
 _WIRE_POLICY = default.clone(linesep="\r\n", max_line_length=998)
+_MSG_ID_ATOM = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
+_MSG_ID_DOT_ATOM = rf"{_MSG_ID_ATOM}(?:\.{_MSG_ID_ATOM})*"
+_BARE_MESSAGE_ID = re.compile(rf"{_MSG_ID_DOT_ATOM}@{_MSG_ID_DOT_ATOM}")
 _DRAFT_HEADERS = (
     "To",
     "Cc",
@@ -667,14 +670,18 @@ class GmailAdapter:
         subject = _decoded_header(source, "Subject")
         if not subject.lower().startswith("re:"):
             subject = f"Re: {subject}"
+        message_id_header = _header(source, "Message-ID")
+        # Some sources omit the brackets that the wire threading fields require.
+        if _BARE_MESSAGE_ID.fullmatch(message_id_header):
+            message_id_header = f"<{message_id_header}>"
         snapshot = _resolved_message(
             to=to,
             cc=cc,
             bcc=bcc,
             subject=subject,
             body=arguments["body"],
-            in_reply_to=_header(source, "Message-ID"),
-            references=_header(source, "References") or _header(source, "Message-ID"),
+            in_reply_to=message_id_header,
+            references=_header(source, "References") or message_id_header,
             attachments=attachments,
         )
         return await self._call(
